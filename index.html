@@ -1,308 +1,894 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Unknown Archive</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #080d14;
-    color: #e5eaf0;
-    font-family: Georgia, serif;
-    line-height: 1.7;
-}
-
-header {
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #202c38;
-}
-
-.logo {
-    font-size: 19px;
-    letter-spacing: 3px;
-    color: #d5e7f5;
-}
-
-nav a {
-    color: #94a8b9;
-    text-decoration: none;
-    margin-left: 22px;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.hero {
-    min-height: 440px;
-    padding: 100px 8%;
-    text-align: center;
-    background:
-      radial-gradient(ellipse at 50% 100%, #17354b 0%, #080d14 65%);
-}
-
-.tag {
-    color: #79a9c7;
-    letter-spacing: 4px;
-    font-size: 11px;
-    font-family: Arial, sans-serif;
-}
-
-h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    margin: 20px 0;
-    letter-spacing: 2px;
-}
-
-.hero p {
-    color: #9aabba;
-    max-width: 580px;
-    margin: auto;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 12px 25px;
-    border: 1px solid #527d9a;
-    color: #d5e7f5;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.button:hover {
-    background: #17354b;
-}
-
-section {
-    padding: 75px 8%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    font-size: 29px;
-    letter-spacing: 2px;
-}
-
-.section-title p {
-    color: #8295a5;
-    font-size: 14px;
-}
-
-.iceberg {
-    max-width: 650px;
-    margin: auto;
-    text-align: center;
-}
-
-.level {
-    padding: 22px;
-    border: 1px solid #263b4b;
-    margin-bottom: 10px;
-    background: #101c28;
-    transition: 0.3s;
-}
-
-.level:hover {
-    background: #172b3d;
-    border-color: #6b9cbd;
-}
-
-.level h3 {
-    color: #b7d8ed;
-    letter-spacing: 2px;
-    font-size: 16px;
-}
-
-.level p {
-    color: #8da0b0;
-    font-size: 13px;
-}
-
-.level small {
-    color: #577d98;
-    font-family: Arial, sans-serif;
-}
-
-.archive {
-    background: #0c131d;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-    max-width: 950px;
-    margin: auto;
-}
-
-.card {
-    padding: 25px;
-    border: 1px solid #253442;
-    background: #101923;
-}
-
-.card h3 {
-    color: #c3dbea;
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #8799a8;
-    font-size: 13px;
-}
-
-footer {
-    text-align: center;
-    padding: 35px;
-    border-top: 1px solid #202c38;
-    color: #667989;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-@media(max-width: 600px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE UNKNOWN ARCHIVE // CLASSIFIED DIGITAL REPOSITORY</title>
+  <style>
+    /* =========================================================
+       THE UNKNOWN ARCHIVE — EARLY-2000s HYBRID PORTAL THEME
+       Deep Navy + Dark Grunge Texture + Beveled Steel Frames
+       ========================================================= */
+    :root {
+      --bg-void: #05070b;
+      --bg-outer: #090d14;
+      --panel-dark: #0c121c;
+      --panel-mid: #111927;
+      --panel-header-top: #1d2f47;
+      --panel-header-bot: #0d1624;
+      --steel-border-light: #355070;
+      --steel-border-dark: #030508;
+      --accent-ice: #6bb6ff;
+      --accent-cyan: #8be9fd;
+      --accent-amber: #d4a359;
+      --text-main: #cfd8e3;
+      --text-muted: #7f8fa4;
+      --text-dim: #526175;
     }
 
-    nav a {
-        margin: 0 7px;
-        font-size: 11px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .hero {
-        padding: 80px 6%;
+    body {
+      background-color: var(--bg-void);
+      /* Subtle early-2000s scanline + dark grid texture */
+      background-image:
+        radial-gradient(circle at 50% 0%, #101b2d 0%, #05070b 75%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      color: var(--text-main);
+      font-family: Verdana, Tahoma, "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px 8px 28px;
     }
 
-    section {
-        padding: 55px 6%;
+    a {
+      color: var(--accent-ice);
+      text-decoration: none;
     }
-}
-</style>
+
+    a:hover {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+    }
+
+    /* MAIN PORTAL CONTAINER (2002 Fixed-Max Boxed Frame) */
+    .portal-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg-outer);
+      border: 1px solid var(--steel-border-light);
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.95), inset 0 0 0 1px #020407;
+    }
+
+    /* TOP UTILITY BAR */
+    .top-utility {
+      background: #06090f;
+      border-bottom: 1px solid #1c2a3d;
+      padding: 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #38bdf8;
+      border: 1px solid #bae6fd;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* METALLIC HEADER BANNER */
+    .archive-banner {
+      position: relative;
+      padding: 18px 16px;
+      background:
+        linear-gradient(180deg, #162336 0%, #0b121d 55%, #070b12 100%);
+      border-bottom: 1px solid var(--steel-border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Diagonal technical grid overlay in header */
+    .archive-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(107, 182, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(107, 182, 255, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .brand-block {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-kicker {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--accent-amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .brand-title {
+      font-family: "Trebuchet MS", Tahoma, sans-serif;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2.5px;
+      color: #e6f0fa;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 12px rgba(107, 182, 255, 0.25);
+    }
+
+    .brand-title span {
+      color: var(--accent-ice);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* HEADER SEARCH TERMINAL */
+    .search-terminal {
+      position: relative;
+      z-index: 1;
+      background: #06090f;
+      border: 1px solid var(--steel-border-light);
+      padding: 6px 8px;
+      min-width: 245px;
+    }
+
+    .search-terminal label {
+      display: block;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--accent-ice);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .search-row input {
+      flex: 1;
+      background: #0d1522;
+      border: 1px solid #293e59;
+      color: #e6f0fa;
+      padding: 4px 6px;
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: var(--accent-ice);
+    }
+
+    .search-row button {
+      background: linear-gradient(180deg, #253d5c 0%, #122033 100%);
+      border: 1px solid #486b94;
+      color: #e6f0fa;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 4px 8px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .search-row button:hover {
+      background: linear-gradient(180deg, #2f4d73 0%, #182b45 100%);
+    }
+
+    /* BEVELED NAVIGATION BAR (2002 Metallic Strip) */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #1b2a3e 0%, #0f1826 50%, #0a1019 100%);
+      border-bottom: 1px solid var(--steel-border-light);
+    }
+
+    .nav-strip a {
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #d6e2f0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-right: 1px solid #243750;
+      border-left: 1px solid #070b11;
+    }
+
+    .nav-strip a:hover,
+    .nav-strip a.active {
+      background: linear-gradient(180deg, #284263 0%, #142236 100%);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* TICKER / ARCHIVE NOTICE BAR */
+    .notice-bar {
+      background: #070b11;
+      border-bottom: 1px solid #1b293b;
+      padding: 5px 10px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      color: #9ab0c9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .notice-tag {
+      color: var(--accent-amber);
+      font-weight: bold;
+    }
+
+    /* 3-COLUMN PORTAL WORKSPACE */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 215px 1fr 220px;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    /* BEVELED BOX MODULE (Core 2002 Component) */
+    .module-box {
+      background: var(--panel-dark);
+      border: 1px solid #263952;
+      box-shadow: inset 0 0 0 1px #06090e;
+      margin-bottom: 10px;
+    }
+
+    .module-header {
+      background: linear-gradient(180deg, var(--panel-header-top) 0%, var(--panel-header-bot) 100%);
+      border-bottom: 1px solid var(--steel-border-light);
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #e8f1fa;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .module-header .code-id {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--accent-ice);
+      font-weight: normal;
+    }
+
+    .module-body {
+      padding: 9px;
+    }
+
+    /* LEFT SIDEBAR: DIRECTORY & ICEBERG LEVELS */
+    .dir-list {
+      list-style: none;
+    }
+
+    .dir-list li {
+      border-bottom: 1px dotted #1e2d42;
+    }
+
+    .dir-list li:last-child {
+      border-bottom: none;
+    }
+
+    .dir-list button,
+    .dir-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      text-align: left;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .dir-list button:hover,
+    .dir-list a:hover,
+    .dir-list button.active-filter {
+      background: #142033;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      padding-left: 7px;
+    }
+
+    .count-badge {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      background: #080d14;
+      border: 1px solid #263a54;
+      color: var(--accent-ice);
+      padding: 1px 4px;
+    }
+
+    /* ICEBERG DEPTH METER */
+    .iceberg-tier {
+      border: 1px solid #1f3047;
+      background: #090e17;
+      padding: 6px 7px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .iceberg-tier:hover,
+    .iceberg-tier.active-tier {
+      border-color: var(--accent-ice);
+      background: #101b2b;
+    }
+
+    .tier-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: bold;
+      color: var(--accent-ice);
+      margin-bottom: 2px;
+    }
+
+    .tier-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* CENTER COLUMN: ARCHIVE LOGS & CASE FILES */
+    .intro-dossier {
+      background: linear-gradient(180deg, #101826 0%, #0a1019 100%);
+      border: 1px solid #2b4261;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .intro-dossier p {
+      margin-bottom: 7px;
+      color: #c5d1e0;
+    }
+
+    .epistemic-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #22344d;
+      font-size: 10px;
+    }
+
+    /* CLASSIFICATION BADGES (Distinguishing Fact vs Theory vs Folklore) */
+    .tag-status {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 5px;
+      border: 1px solid;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .status-documented {
+      color: #7ee787;
+      border-color: #2ea043;
+      background: rgba(46, 160, 67, 0.12);
+    }
+
+    .status-unexplained {
+      color: #79c0ff;
+      border-color: #388bfd;
+      background: rgba(56, 139, 253, 0.12);
+    }
+
+    .status-theory {
+      color: #e3b341;
+      border-color: #bb8009;
+      background: rgba(187, 128, 9, 0.12);
+    }
+
+    .status-folklore {
+      color: #d2a8ff;
+      border-color: #8957e5;
+      background: rgba(137, 87, 229, 0.12);
+    }
+
+    /* CASE FILE ENTRY CARD */
+    .case-entry {
+      border: 1px solid #203147;
+      background: #0a0f18;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+    }
+
+    .case-entry:hover {
+      border-color: #3b5b82;
+      background: #0d1420;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #162233;
+    }
+
+    .case-title {
+      font-family: "Trebuchet MS", Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      color: #e6f0fa;
+      margin-bottom: 5px;
+    }
+
+    .case-summary {
+      color: #b8c5d6;
+      margin-bottom: 7px;
+    }
+
+    .case-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .dossier-btn {
+      background: #132033;
+      border: 1px solid #355278;
+      color: var(--accent-ice);
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .dossier-btn:hover {
+      background: #1d324f;
+      color: #ffffff;
+    }
+
+    /* EXPANDABLE BRIEFING DRAWER INSIDE EACH FILE */
+    .case-briefing {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: #06090f;
+      border-left: 2px solid var(--accent-ice);
+      font-size: 11px;
+      color: #c8d4e3;
+    }
+
+    .case-briefing.open {
+      display: block;
+    }
+
+    .case-briefing strong {
+      color: var(--accent-amber);
+    }
+
+    /* RIGHT SIDEBAR: SPOTLIGHT & RECENT LOGS */
+    .spotlight-frame {
+      border: 1px solid #2b4261;
+      background: #070b12;
+      padding: 7px;
+      margin-bottom: 8px;
+    }
+
+    .spotlight-screen {
+      height: 82px;
+      background:
+        repeating-linear-gradient(0deg, rgba(107, 182, 255, 0.08) 0px, rgba(107, 182, 255, 0.08) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at center, #182c47 0%, #060a10 100%);
+      border: 1px solid #253b57;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6px;
+      margin-bottom: 6px;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .mini-log {
+      font-size: 11px;
+      border-bottom: 1px dotted #1e2d42;
+      padding: 5px 0;
+    }
+
+    .mini-log:last-child {
+      border-bottom: none;
+    }
+
+    .mini-date {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--accent-amber);
+      display: block;
+    }
+
+    /* FOOTER */
+    .portal-footer {
+      background: linear-gradient(180deg, #0d1522 0%, #06090f 100%);
+      border-top: 1px solid var(--steel-border-light);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE MOBILE & TABLET ADAPTATION */
+    @media (max-width: 840px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-terminal {
+        width: 100%;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="portal-shell">
+    <!-- TOP SYSTEM BAR -->
+    <div class="top-utility">
+      <div><span class="status-dot"></span>ARCHIVE NODE: ONLINE // CLEARANCE: PUBLIC LEVEL 01</div>
+      <div>INDEX REV 2.0 // NO ADS // OPEN RESEARCH</div>
+    </div>
 
-<header>
-    <div class="logo">THE UNKNOWN ARCHIVE</div>
+    <!-- METALLIC HEADER BANNER -->
+    <header class="archive-banner">
+      <div class="brand-block">
+        <div class="brand-kicker">// CLASSIFIED DIGITAL REPOSITORY</div>
+        <h1 class="brand-title">THE <span>UNKNOWN</span> ARCHIVE</h1>
+        <div class="brand-sub">Anomalous History, Unexplained Phenomena, Deep-Net Mysteries &amp; Case Files</div>
+      </div>
 
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#iceberg">ICEBERGS</a>
-        <a href="#archive">ARCHIVE</a>
+      <div class="search-terminal">
+        <label for="archiveSearch">&gt; QUERY ARCHIVE DATABASE:</label>
+        <div class="search-row">
+          <input type="text" id="archiveSearch" placeholder="Keyword, file #, topic..." onkeyup="filterArchive()" />
+          <button type="button" onclick="resetFilters()">RESET</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BEVELED NAVIGATION STRIP -->
+    <nav class="nav-strip">
+      <a href="#top" class="active" onclick="resetFilters()">Portal Home</a>
+      <a href="#iceberg-panel">Iceberg Index</a>
+      <a href="#case-files" onclick="filterByCategory('Case File')">Case Files</a>
+      <a href="#case-files" onclick="filterByCategory('Hidden History')">Hidden History</a>
+      <a href="#case-files" onclick="filterByCategory('Theory')">Theories</a>
+      <a href="#case-files" onclick="filterByCategory('Internet Mystery')">Net Mysteries</a>
     </nav>
-</header>
 
-<main>
-<section class="hero" id="home">
-    <div class="tag">AN ARCHIVE OF THE UNEXPLAINED</div>
-
-    <h1>BEYOND THE KNOWN.</h1>
-
-    <p>
-        Some mysteries are forgotten.
-        Others are buried beneath layers of history,
-        speculation and unanswered questions.
-        Explore what lies beneath the surface.
-    </p>
-
-    <a href="#iceberg" class="button">
-        EXPLORE THE UNKNOWN
-    </a>
-</section>
-
-<section id="iceberg">
-    <div class="section-title">
-        <h2>THE ICEBERG</h2>
-        <p>Every mystery has another layer beneath it.</p>
+    <!-- ARCHIVE TICKER -->
+    <div class="notice-bar">
+      <div><span class="notice-tag">[PROTOCOL]</span> Every dossier separates verified records from speculation and folklore.</div>
+      <div id="activeFilterLabel">SHOWING: ALL ARCHIVE RECORDS</div>
     </div>
 
-    <div class="iceberg">
-
-        <div class="level">
-            <h3>LEVEL 01 — THE SURFACE</h3>
-            <p>Well-known mysteries and unexplained events.</p>
-            <small>THE VISIBLE WORLD</small>
+    <!-- 3-COLUMN PORTAL GRID -->
+    <main class="portal-grid">
+      <!-- LEFT COLUMN: CATEGORIES & ICEBERG DEPTHS -->
+      <aside>
+        <div class="module-box">
+          <div class="module-header">
+            <span>Archive Sections</span>
+            <span class="code-id">DIR-01</span>
+          </div>
+          <div class="module-body">
+            <ul class="dir-list">
+              <li><button type="button" class="active-filter" onclick="resetFilters()"><span>&raquo; All Records</span><span class="count-badge">05</span></button></li>
+              <li><button type="button" onclick="filterByCategory('Case File')"><span>&raquo; Case Files</span><span class="count-badge">02</span></button></li>
+              <li><button type="button" onclick="filterByCategory('Hidden History')"><span>&raquo; Hidden History</span><span class="count-badge">01</span></button></li>
+              <li><button type="button" onclick="filterByCategory('Theory')"><span>&raquo; Theories</span><span class="count-badge">01</span></button></li>
+              <li><button type="button" onclick="filterByCategory('Internet Mystery')"><span>&raquo; Net Mysteries</span><span class="count-badge">01</span></button></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="level">
-            <h3>LEVEL 02 — BELOW THE SURFACE</h3>
-            <p>Less familiar theories and forgotten stories.</p>
-            <small>DEEPER INVESTIGATION</small>
+        <div class="module-box" id="iceberg-panel">
+          <div class="module-header">
+            <span>Iceberg Depth</span>
+            <span class="code-id">LVL 1-4</span>
+          </div>
+          <div class="module-body">
+            <div class="iceberg-tier" onclick="filterByTier('Tier 1')">
+              <div class="tier-top"><span>TIER 01 // SURFACE</span><span>[PUBLIC]</span></div>
+              <div class="tier-desc">Well-known anomalies, famous mysteries, mainstream enigmas.</div>
+            </div>
+            <div class="iceberg-tier" onclick="filterByTier('Tier 2')">
+              <div class="tier-top"><span>TIER 02 // SUBMERGED</span><span>[OBSCURE]</span></div>
+              <div class="tier-desc">Declassified files, forgotten historical incidents, cipher trails.</div>
+            </div>
+            <div class="iceberg-tier" onclick="filterByTier('Tier 3')">
+              <div class="tier-top"><span>TIER 03 // ABYSSAL</span><span>[DEEP]</span></div>
+              <div class="tier-desc">Rarely documented phenomena, fringe archives, unresolved signals.</div>
+            </div>
+            <div class="iceberg-tier" onclick="filterByTier('Tier 4')">
+              <div class="tier-top"><span>TIER 04 // THE TRENCH</span><span>[RESTRICTED]</span></div>
+              <div class="tier-desc">Unverified lore, lost media fragments, high-strangeness accounts.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: WELCOME BRIEFING & CASE FILES -->
+      <section id="case-files">
+        <div class="module-box">
+          <div class="module-header">
+            <span>Welcome to The Unknown Archive</span>
+            <span class="code-id">SYS-BRIEF</span>
+          </div>
+          <div class="module-body">
+            <div class="intro-dossier">
+              <p>
+                <strong>The Unknown Archive</strong> is an independent digital repository cataloguing unexplained events, forgotten chapters of history, cryptographic puzzles, and controversial theories. Select a depth tier on the left or inspect individual case files below.
+              </p>
+              <div class="epistemic-legend">
+                <span class="tag-status status-documented">Documented Fact</span>
+                <span class="tag-status status-unexplained">Unexplained Anomaly</span>
+                <span class="tag-status status-theory">Disputed Theory</span>
+                <span class="tag-status status-folklore">Unverified / Folklore</span>
+              </div>
+            </div>
+
+            <!-- CASE ENTRY 1 -->
+            <article class="case-entry" data-category="Hidden History" data-tier="Tier 1">
+              <div class="case-meta">
+                <span>FILE #UA-001 // HIDDEN HISTORY // TIER 1</span>
+                <span class="tag-status status-documented">Documented Artifact</span>
+              </div>
+              <h2 class="case-title">The Voynich Manuscript (MS 408)</h2>
+              <p class="case-summary">
+                A 15th-century illustrated codex handwritten in an unknown script featuring unidentified botanical species, astronomical charts, and undeciphered text.
+              </p>
+              <div class="case-footer">
+                <span>ORIGIN: Central Europe (Carbon-dated 1404–1438)</span>
+                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">OPEN BRIEFING &raquo;</button>
+              </div>
+              <div class="case-briefing">
+                <strong>Verified Record:</strong> Physical vellum carbon-dated to the early 1400s; currently housed at Yale's Beinecke Library.<br />
+                <strong>Unresolved Question:</strong> Despite decades of cryptanalysis by WWII codebreakers and modern AI, no universally accepted translation exists.
+              </div>
+            </article>
+
+            <!-- CASE ENTRY 2 -->
+            <article class="case-entry" data-category="Internet Mystery" data-tier="Tier 2">
+              <div class="case-meta">
+                <span>FILE #UA-002 // NET MYSTERY // TIER 2</span>
+                <span class="tag-status status-documented">Verified Puzzle</span>
+              </div>
+              <h2 class="case-title">Cicada 3301 (2012–2014 Cryptographic Recruitment)</h2>
+              <p class="case-summary">
+                A series of complex puzzles involving steganography, prime numbers, dark-web coordinates, and physical posters placed across multiple continents.
+              </p>
+              <div class="case-footer">
+                <span>STATUS: Dormant since 2014 Liber Primus release</span>
+                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">OPEN BRIEFING &raquo;</button>
+              </div>
+              <div class="case-briefing">
+                <strong>Verified Record:</strong> PGP-signed messages confirmed authentic stages of the puzzle; solvers were asked to build privacy-focused software.<br />
+                <strong>Disputed Claims:</strong> Rumors linking the group to intelligence agencies remain unproven speculation.
+              </div>
+            </article>
+
+            <!-- CASE ENTRY 3 -->
+            <article class="case-entry" data-category="Case File" data-tier="Tier 2">
+              <div class="case-meta">
+                <span>FILE #UA-003 // CASE FILE // TIER 2</span>
+                <span class="tag-status status-unexplained">Unexplained Signal</span>
+              </div>
+              <h2 class="case-title">UVB-76 ("The Buzzer") Shortwave Broadcast</h2>
+              <p class="case-summary">
+                A mysterious shortwave radio station operating on 4625 kHz since the late 1970s, transmitting a continuous buzzing tone interrupted rarely by live Russian voice messages.
+              </p>
+              <div class="case-footer">
+                <span>FREQUENCY: 4625 kHz USB // ACTIVE</span>
+                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">OPEN BRIEFING &raquo;</button>
+              </div>
+              <div class="case-briefing">
+                <strong>Verified Record:</strong> Continuously monitored by amateur radio operators worldwide for over four decades.<br />
+                <strong>Leading Hypothesis:</strong> Widely believed to be a military communications and readiness channel, though its exact operational purpose is unconfirmed.
+              </div>
+            </article>
+
+            <!-- CASE ENTRY 4 -->
+            <article class="case-entry" data-category="Theory" data-tier="Tier 3">
+              <div class="case-meta">
+                <span>FILE #UA-004 // THEORY // TIER 3</span>
+                <span class="tag-status status-theory">Disputed Theory</span>
+              </div>
+              <h2 class="case-title">The Phantom Time Hypothesis</h2>
+              <p class="case-summary">
+                A chronological conspiracy theory claiming that the Early Middle Ages (614–911 AD) never occurred and were fabricated through calendar alterations.
+              </p>
+              <div class="case-footer">
+                <span>PROPOSED: 1991 // HISTORIOGRAPHY</span>
+                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">OPEN BRIEFING &raquo;</button>
+              </div>
+              <div class="case-briefing">
+                <strong>The Claim:</strong> Proponents argue astronomical dating discrepancies prove 297 years were inserted into the Gregorian/Julian timeline.<br />
+                <strong>Counter-Evidence:</strong> Refuted by independent astronomical eclipse records, dendrochronology (tree rings), and non-European historical chronicles from China and the Islamic Golden Age.
+              </div>
+            </article>
+
+            <!-- CASE ENTRY 5 -->
+            <article class="case-entry" data-category="Case File" data-tier="Tier 4">
+              <div class="case-meta">
+                <span>FILE #UA-005 // CASE FILE // TIER 4</span>
+                <span class="tag-status status-folklore">Unverified Folklore</span>
+              </div>
+              <h2 class="case-title">The Polybius Arcade Cabinet Legend</h2>
+              <p class="case-summary">
+                Urban legend of a 1981 Portland arcade cabinet said to induce amnesia, night terrors, and hallucinations before being collected by men in black coats.
+              </p>
+              <div class="case-footer">
+                <span>ORIGIN: Early-2000s Internet Folklore</span>
+                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">OPEN BRIEFING &raquo;</button>
+              </div>
+              <div class="case-briefing">
+                <strong>Archive Assessment:</strong> No contemporary 1981 newspaper articles, arcade receipts, or original hardware have ever surfaced; traced to early-2000s online gaming forums.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: SPOTLIGHT & SYSTEM LOGS -->
+      <aside>
+        <div class="module-box">
+          <div class="module-header">
+            <span>Featured Spotlight</span>
+            <span class="code-id">HOT-FILE</span>
+          </div>
+          <div class="module-body">
+            <div class="spotlight-frame">
+              <div class="spotlight-screen">
+                <div style="color:#6bb6ff;font-size:11px;font-weight:bold;">[ EXHIBIT MS-408 ]</div>
+                <div style="color:#d4a359;font-size:10px;margin-top:3px;">UNDECIPHERED CODEX</div>
+              </div>
+              <div style="font-size:11px;color:#cfd8e3;">
+                <strong>Voynich Botanical Plates:</strong> Over 113 unknown plant species drawn with impossible root structures.
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="level">
-            <h3>LEVEL 03 — THE DEEP</h3>
-            <p>Obscure cases, disputed accounts and strange connections.</p>
-            <small>UNKNOWN TERRITORY</small>
+        <div class="module-box">
+          <div class="module-header">
+            <span>Archive Changelog</span>
+            <span class="code-id">LOG</span>
+          </div>
+          <div class="module-body">
+            <div class="mini-log">
+              <span class="mini-date">LOG // DEC 2026</span>
+              Portal v2.0 deployed with early-2000s beveled terminal interface and Iceberg depth filter.
+            </div>
+            <div class="mini-log">
+              <span class="mini-date">LOG // INITIAL</span>
+              Added classification tags to separate verified facts from theories and internet folklore.
+            </div>
+            <div class="mini-log">
+              <span class="mini-date">NEXT // PHASE 3</span>
+              Mobile CMS publishing pipeline &amp; dedicated full-page dossier templates.
+            </div>
+          </div>
         </div>
+      </aside>
+    </main>
 
-        <div class="level">
-            <h3>LEVEL 04 — THE ABYSS</h3>
-            <p>Deeply obscure mysteries and difficult questions.</p>
-            <small>BEYOND THE SURFACE</small>
-        </div>
+    <!-- PORTAL FOOTER -->
+    <footer class="portal-footer">
+      <div>&copy; 2026 THE UNKNOWN ARCHIVE // INDEPENDENT MYSTERY &amp; ANOMALY REPOSITORY</div>
+      <div>OPTIMIZED FOR DESKTOP &amp; MOBILE // HOSTED ON CLOUDFLARE PAGES</div>
+    </footer>
+  </div>
 
-    </div>
-</section>
+  <script>
+    function toggleBriefing(btn) {
+      const card = btn.closest('.case-entry');
+      const drawer = card.querySelector('.case-briefing');
+      const isOpen = drawer.classList.toggle('open');
+      btn.textContent = isOpen ? 'CLOSE BRIEFING «' : 'OPEN BRIEFING »';
+    }
 
-<section class="archive" id="archive">
-    <div class="section-title">
-        <h2>THE ARCHIVE</h2>
-        <p>Knowledge begins with a question.</p>
-    </div>
+    function filterArchive() {
+      const query = document.getElementById('archiveSearch').value.toLowerCase().trim();
+      const entries = document.querySelectorAll('.case-entry');
+      let visibleCount = 0;
 
-    <div class="cards">
+      entries.forEach(entry => {
+        const text = entry.innerText.toLowerCase();
+        const match = text.includes(query);
+        entry.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
+      });
 
-        <div class="card">
-            <h3>Unexplained Phenomena</h3>
-            <p>Events that challenge our understanding.</p>
-        </div>
+      document.getElementById('activeFilterLabel').textContent =
+        query ? `SEARCH: "${query.toUpperCase()}" (${visibleCount} FOUND)` : 'SHOWING: ALL ARCHIVE RECORDS';
+    }
 
-        <div class="card">
-            <h3>Hidden History</h3>
-            <p>Forgotten events and overlooked historical accounts.</p>
-        </div>
+    function filterByCategory(category) {
+      document.getElementById('archiveSearch').value = '';
+      const entries = document.querySelectorAll('.case-entry');
+      entries.forEach(entry => {
+        entry.style.display = entry.dataset.category === category ? 'block' : 'none';
+      });
+      document.getElementById('activeFilterLabel').textContent = `SECTION: ${category.toUpperCase()}`;
+    }
 
-        <div class="card">
-            <h3>Conspiracy Theories</h3>
-            <p>Investigating claims, evidence and speculation.</p>
-        </div>
+    function filterByTier(tier) {
+      document.getElementById('archiveSearch').value = '';
+      const entries = document.querySelectorAll('.case-entry');
+      entries.forEach(entry => {
+        entry.style.display = entry.dataset.tier === tier ? 'block' : 'none';
+      });
+      document.getElementById('activeFilterLabel').textContent = `ICEBERG DEPTH: ${tier.toUpperCase()}`;
+    }
 
-    </div>
-</section>
-</main>
-
-<footer>
-    THE UNKNOWN ARCHIVE · NOTHING IS AS SIMPLE AS IT SEEMS.
-</footer>
-
+    function resetFilters() {
+      document.getElementById('archiveSearch').value = '';
+      document.querySelectorAll('.case-entry').forEach(entry => {
+        entry.style.display = 'block';
+      });
+      document.getElementById('activeFilterLabel').textContent = 'SHOWING: ALL ARCHIVE RECORDS';
+    }
+  </script>
 </body>
 </html>
-
