@@ -11,10 +11,15 @@
     <!-- TOP UTILITY BAR -->
     <div class="top-utility">
       <div><span class="status-dot"></span>THE UNKNOWN ARCHIVE // PERSONAL REPOSITORY</div>
-      <div>NO ADS // STATIC ARCHIVE</div>
+      <div class="utility-right">
+        <span id="creatorStatusText">VISITOR VIEW</span>
+        <button type="button" class="mini-lock-btn" id="creatorToggleBtn" onclick="toggleCreatorPanel()">
+          CREATOR MODE
+        </button>
+      </div>
     </div>
 
-    <!-- MAIN TITLE HEADER (NOTEBOOK + 2000s PORTAL HYBRID) -->
+    <!-- MAIN TITLE HEADER -->
     <header class="archive-banner">
       <div class="brand-wrap">
         <div class="brand-kicker">// ARCHIVE TERMINAL</div>
@@ -35,9 +40,9 @@
       </div>
     </header>
 
-    <!-- STATUS / FILTER BAR -->
+    <!-- STATUS & CLASSIFICATION STRIP -->
     <div class="notice-bar">
-      <div id="activeFilterLabel">SECTION: ALL RECORDS (0 ENTRIES)</div>
+      <div id="activeFilterLabel">SECTION: ALL RECORDS (0 TOTAL)</div>
       <div class="badge-row">
         <span class="tag-status status-documented">Documented Fact</span>
         <span class="tag-status status-unexplained">Unexplained Anomaly</span>
@@ -46,9 +51,9 @@
       </div>
     </div>
 
-    <!-- NOTEBOOK-INSPIRED LEFT SIDEBAR + MAIN ARCHIVE COLUMN -->
+    <!-- NOTEBOOK-INSPIRED 2-COLUMN LAYOUT -->
     <main class="notebook-layout">
-      <!-- LEFT COLUMN: NOTEBOOK CATEGORIES + ICEBERG DEPTH -->
+      <!-- LEFT COLUMN: ARCHIVE INDEX + ICEBERG DEPTH -->
       <aside class="sidebar-col">
         <div class="module-box">
           <div class="module-header">
@@ -144,71 +149,128 @@
         </div>
       </aside>
 
-      <!-- RIGHT/MAIN COLUMN: TOP FEATURE BOX + YOUR ENTRIES -->
+      <!-- MAIN RIGHT COLUMN: TOP BOX + CREATOR POSTER + ENTRIES -->
       <section class="main-col" id="archive-feed">
-        <!-- TOP BOX (MATCHING YOUR NOTEBOOK SKETCH) -->
+        <!-- TOP BOX (FROM YOUR NOTEBOOK SKETCH) -->
         <div class="module-box top-feature-box">
           <div class="module-header">
-            <span>ACTIVE DESK // YOUR POSTING WORKSPACE</span>
-            <span class="code-id">READY</span>
+            <span>ARCHIVE DESK</span>
+            <span class="code-id" id="deskModeBadge">PUBLIC</span>
           </div>
           <div class="module-body">
             <p class="desk-note">
-              This archive is set up for your own theories, iceberg levels, hidden stories, case files, celebrities, demons, politics, and C.I.A. notes. Put your pictures inside an <code>images/</code> folder, put files/PDFs/notes inside a <code>documents/</code> folder, and duplicate a <code>&lt;article class="case-entry"&gt;</code> block below whenever you publish a new entry.
+              Independent research log for theories, iceberg tiers, hidden stories, case files, celebrities, demons, politics, and C.I.A. notes.
             </p>
             <div class="desk-actions">
-              <button type="button" class="glow-btn" onclick="toggleTemplateGuide()">HOW TO ADD MY POSTS &amp; FILES</button>
               <button type="button" class="glow-btn" onclick="resetAllFilters()">SHOW ALL ENTRIES</button>
-            </div>
-
-            <div id="templateGuide" class="template-guide">
-              <strong>Adding a new entry in <code>index.html</code>:</strong><br />
-              1. Copy one <code>&lt;article class="case-entry" data-category="Theories" data-tier="Tier 1"&gt;</code> block inside <code>#entriesContainer</code>.<br />
-              2. Change the title, summary, status badge (<code>Documented Fact</code>, <code>Unexplained Anomaly</code>, <code>Disputed Theory</code>, or <code>Unverified / Folklore</code>), and expandable notes.<br />
-              3. To attach a picture: upload it to <code>images/your-pic.jpg</code> on GitHub and uncomment the <code>&lt;img src="images/your-pic.jpg" ...&gt;</code> line inside the card.<br />
-              4. To attach a file/document: upload it to <code>documents/your-file.pdf</code> on GitHub and link to <code>documents/your-file.pdf</code> inside the card or briefing.
+              <button type="button" class="glow-btn" id="openComposerBtn" onclick="toggleCreatorPanel()">
+                + NEW POST (CREATOR)
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- YOUR PUBLISHED ENTRIES GO HERE -->
+        <!-- CREATOR-ONLY REDDIT / 4CHAN STYLE POSTING TERMINAL -->
+        <div class="module-box creator-box" id="creatorBox" style="display: none;">
+          <div class="module-header">
+            <span>4CHAN / REDDIT STYLE POST COMPOSER (CREATOR ONLY)</span>
+            <span class="code-id">UNLOCKED</span>
+          </div>
+          <div class="module-body">
+            <form id="postForm" onsubmit="handleCreatePost(event)" class="composer-form">
+              <div class="form-row">
+                <label for="postTitle">Subject / Title *</label>
+                <input type="text" id="postTitle" required placeholder="Enter your theory or case title..." />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="postCategory">Category *</label>
+                  <select id="postCategory">
+                    <option value="Theories">Theories</option>
+                    <option value="Iceberg">Iceberg</option>
+                    <option value="Hidden Stories">Hidden Stories</option>
+                    <option value="Case Files">Case Files</option>
+                    <option value="Celebrities">Celebrities</option>
+                    <option value="Demons">Demons</option>
+                    <option value="Politics">Politics</option>
+                    <option value="C.I.A.">C.I.A.</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="postTier">Iceberg Depth *</label>
+                  <select id="postTier">
+                    <option value="Tier 1">Tier 1 // Surface</option>
+                    <option value="Tier 2">Tier 2 // Submerged</option>
+                    <option value="Tier 3">Tier 3 // Abyssal</option>
+                    <option value="Tier 4">Tier 4 // The Trench</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="postStatus">Classification *</label>
+                  <select id="postStatus">
+                    <option value="status-theory|Disputed Theory">Disputed Theory</option>
+                    <option value="status-unexplained|Unexplained Anomaly">Unexplained Anomaly</option>
+                    <option value="status-documented|Documented Fact">Documented Fact</option>
+                    <option value="status-folklore|Unverified / Folklore">Unverified / Folklore</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="postTag">Optional Tag / Date</label>
+                  <input type="text" id="postTag" placeholder="e.g. Note #12 or Dec 2026" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="postSummary">Short Summary *</label>
+                <textarea id="postSummary" rows="2" required placeholder="Quick overview shown on the main card..."></textarea>
+              </div>
+
+              <div class="form-row">
+                <label for="postDetails">Full Theory / Breakdown / Greentext / Notes</label>
+                <textarea id="postDetails" rows="4" placeholder="Write your full post, clues, or expanded notes here..."></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="postImage">Attach Picture (Optional)</label>
+                  <input type="file" id="postImage" accept="image/*" />
+                </div>
+
+                <div class="form-row">
+                  <label for="postFile">Attach File / Document (Optional)</label>
+                  <input type="file" id="postFile" />
+                </div>
+              </div>
+
+              <div id="composerFeedback" class="composer-feedback" style="display: none;"></div>
+
+              <div class="composer-buttons">
+                <button type="submit" class="glow-btn submit-post-btn">PUBLISH POST TO ARCHIVE</button>
+                <button type="button" class="glow-btn" onclick="lockCreatorMode()">LOCK / EXIT CREATOR</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ARCHIVED ENTRIES LIST -->
         <div class="module-box">
           <div class="module-header">
             <span>ARCHIVED ENTRIES</span>
             <span class="code-id" id="visibleCounter">00 SHOWN</span>
           </div>
           <div class="module-body" id="entriesContainer">
-            <!-- =========================================================
-                 PASTE YOUR OWN CASE / THEORY BLOCKS BELOW THIS LINE.
-                 Example structure (commented out so nothing fake is shown):
-
-            <article class="case-entry" data-category="Theories" data-tier="Tier 1">
-              <div class="case-meta">
-                <span>FILE #001 // THEORIES // TIER 1</span>
-                <span class="tag-status status-theory">Disputed Theory</span>
-              </div>
-              <h2 class="case-title">Your Theory Title Here</h2>
-              <p class="case-summary">Short summary of your theory or research note.</p>
-
-              <div class="media-attachments">
-                <img src="images/example.jpg" alt="Description of your image" class="entry-image" />
-                <a href="documents/example-file.pdf" class="file-link" target="_blank" rel="noopener">ATTACHED FILE: example-file.pdf</a>
-              </div>
-
-              <div class="case-footer">
-                <span>TAG / DATE: Your note</span>
-                <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">EXPAND NOTES &raquo;</button>
-              </div>
-              <div class="case-briefing">
-                <strong>Full Notes:</strong> Write your full breakdown, details, or file notes here.
-              </div>
-            </article>
-                 ========================================================= -->
+            <!-- PERMANENT ENTRIES SAVED IN INDEX.HTML GO HERE -->
 
             <div id="emptyArchiveBox" class="empty-results-box">
-              <div class="empty-title">[ ARCHIVE FEED EMPTY — READY FOR YOUR FIRST ENTRY ]</div>
+              <div class="empty-title">[ ARCHIVE FEED EMPTY — READY FOR YOUR FIRST POST ]</div>
               <p class="empty-text">
-                No entries are published in this view yet. Add your first theory, case file, image, or document to <code>index.html</code> and commit to GitHub to see it appear here.
+                No entries are displayed in this view yet. Unlock Creator Mode to publish a post with text, pictures, or files.
               </p>
               <button type="button" class="glow-btn" onclick="resetAllFilters()">RESET VIEW</button>
             </div>
@@ -217,24 +279,424 @@
       </section>
     </main>
 
-    <!-- BOTTOM SOCIALS ROW (MATCHING YOUR NOTEBOOK SKETCH) -->
+    <!-- BOTTOM SOCIALS BAR -->
     <footer class="socials-footer">
       <div class="socials-label">Our Socials</div>
       <div class="social-buttons" aria-label="Our Socials">
-        <a href="#top" class="social-circle-btn" title="Social Link 1">1</a>
-        <a href="#top" class="social-circle-btn" title="Social Link 2">2</a>
-        <a href="#top" class="social-circle-btn" title="Social Link 3">3</a>
+        <a
+          href="https://www.reddit.com/u/duck_slayer_or/s/NGReE38DxE"
+          class="social-circle-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Reddit"
+          aria-label="Reddit"
+        >
+          RD
+        </a>
+        <a
+          href="https://www.instagram.com/o_.ducky._o?gwpx=MnB2ZG44M3kyamx"
+          class="social-circle-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Instagram"
+          aria-label="Instagram"
+        >
+          IG
+        </a>
       </div>
       <div class="footer-note">THE UNKNOWN ARCHIVE // CLOUDFLARE PAGES</div>
     </footer>
   </div>
 
+  <!-- CREATOR PASSKEY MODAL (SIMPLE & LIGHTWEIGHT) -->
+  <div id="passkeyModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-box">
+      <div class="module-header">
+        <span>CREATOR ACCESS</span>
+        <span class="code-id">AUTH</span>
+      </div>
+      <div class="module-body">
+        <p class="modal-copy">Enter your Creator Passkey to open the posting terminal:</p>
+        <input type="password" id="passkeyInput" class="modal-input" placeholder="Enter passkey..." />
+        <div id="passkeyError" class="modal-error" style="display: none;">Incorrect passkey.</div>
+        <div class="modal-actions">
+          <button type="button" class="glow-btn" onclick="verifyPasskey()">UNLOCK</button>
+          <button type="button" class="glow-btn" onclick="closePasskeyModal()">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    var CREATOR_PASSKEY = "unknown2000";
+    var STORAGE_KEY = "unknownArchiveCreatorPosts_v1";
+
     var archiveState = {
       category: "all",
       tier: "all",
-      query: ""
+      query: "",
+      isCreator: false
     };
+
+    var creatorPosts = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatMultiline(str) {
+      return escapeHtml(str).replace(/\r?\n/g, "<br />");
+    }
+
+    function loadSavedPosts() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            creatorPosts = parsed;
+          }
+        }
+      } catch (e) {
+        creatorPosts = [];
+      }
+    }
+
+    function savePostsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(creatorPosts));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise(function (resolve, reject) {
+        if (!file) {
+          resolve(null);
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          resolve({
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            size: file.size || 0,
+            dataUrl: reader.result
+          });
+        };
+        reader.onerror = function () {
+          reject(new Error("Could not read file."));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toggleCreatorPanel() {
+      if (archiveState.isCreator) {
+        var box = document.getElementById("creatorBox");
+        if (box) {
+          box.style.display = box.style.display === "none" ? "block" : "none";
+        }
+        return;
+      }
+
+      var modal = document.getElementById("passkeyModal");
+      var input = document.getElementById("passkeyInput");
+      var err = document.getElementById("passkeyError");
+      if (err) err.style.display = "none";
+      if (modal) modal.style.display = "flex";
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function closePasskeyModal() {
+      var modal = document.getElementById("passkeyModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function verifyPasskey() {
+      var input = document.getElementById("passkeyInput");
+      var err = document.getElementById("passkeyError");
+      var entered = input ? input.value : "";
+
+      if (entered === CREATOR_PASSKEY) {
+        archiveState.isCreator = true;
+        closePasskeyModal();
+        updateCreatorUI();
+        renderCreatorPosts();
+      } else if (err) {
+        err.style.display = "block";
+      }
+    }
+
+    function lockCreatorMode() {
+      archiveState.isCreator = false;
+      updateCreatorUI();
+      renderCreatorPosts();
+    }
+
+    function updateCreatorUI() {
+      var box = document.getElementById("creatorBox");
+      var statusText = document.getElementById("creatorStatusText");
+      var toggleBtn = document.getElementById("creatorToggleBtn");
+      var deskBadge = document.getElementById("deskModeBadge");
+      var openComposerBtn = document.getElementById("openComposerBtn");
+
+      if (archiveState.isCreator) {
+        if (box) box.style.display = "block";
+        if (statusText) statusText.textContent = "CREATOR UNLOCKED";
+        if (toggleBtn) toggleBtn.textContent = "HIDE COMPOSER";
+        if (deskBadge) deskBadge.textContent = "CREATOR";
+        if (openComposerBtn) openComposerBtn.textContent = "COMPOSER OPEN";
+      } else {
+        if (box) box.style.display = "none";
+        if (statusText) statusText.textContent = "VISITOR VIEW";
+        if (toggleBtn) toggleBtn.textContent = "CREATOR MODE";
+        if (deskBadge) deskBadge.textContent = "PUBLIC";
+        if (openComposerBtn) openComposerBtn.textContent = "+ NEW POST (CREATOR)";
+      }
+    }
+
+    async function handleCreatePost(event) {
+      event.preventDefault();
+      if (!archiveState.isCreator) return;
+
+      var feedback = document.getElementById("composerFeedback");
+      var title = document.getElementById("postTitle").value.trim();
+      var category = document.getElementById("postCategory").value;
+      var tier = document.getElementById("postTier").value;
+      var statusParts = document.getElementById("postStatus").value.split("|");
+      var statusClass = statusParts[0] || "status-theory";
+      var statusLabel = statusParts[1] || "Disputed Theory";
+      var tag = document.getElementById("postTag").value.trim();
+      var summary = document.getElementById("postSummary").value.trim();
+      var details = document.getElementById("postDetails").value.trim();
+      var imgInput = document.getElementById("postImage");
+      var fileInput = document.getElementById("postFile");
+
+      var imgFile = imgInput && imgInput.files && imgInput.files[0] ? imgInput.files[0] : null;
+      var docFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      try {
+        var imageData = await readFileAsDataUrl(imgFile);
+        var fileData = await readFileAsDataUrl(docFile);
+
+        var newPost = {
+          id: "POST-" + Date.now(),
+          title: title,
+          category: category,
+          tier: tier,
+          statusClass: statusClass,
+          statusLabel: statusLabel,
+          tag: tag || "Personal Log",
+          summary: summary,
+          details: details,
+          image: imageData,
+          file: fileData
+        };
+
+        creatorPosts.unshift(newPost);
+        var saved = savePostsToStorage();
+
+        renderCreatorPosts();
+        document.getElementById("postForm").reset();
+
+        if (feedback) {
+          feedback.style.display = "block";
+          feedback.textContent = saved
+            ? "Post published to your archive feed!"
+            : "Post added to this session, though attachment size exceeded browser storage limit.";
+        }
+      } catch (e) {
+        if (feedback) {
+          feedback.style.display = "block";
+          feedback.textContent = "Could not attach one of the selected files. Try a smaller file.";
+        }
+      }
+    }
+
+    function renderCreatorPosts() {
+      var container = document.getElementById("entriesContainer");
+      var emptyBox = document.getElementById("emptyArchiveBox");
+      if (!container) return;
+
+      var existingDynamic = container.querySelectorAll(".dynamic-post");
+      for (var i = 0; i < existingDynamic.length; i++) {
+        existingDynamic[i].parentNode.removeChild(existingDynamic[i]);
+      }
+
+      for (var j = creatorPosts.length - 1; j >= 0; j--) {
+        var post = creatorPosts[j];
+        var article = document.createElement("article");
+        article.className = "case-entry dynamic-post";
+        article.setAttribute("data-post-id", post.id);
+        article.setAttribute("data-category", post.category);
+        article.setAttribute("data-tier", post.tier);
+
+        var mediaHtml = "";
+        if (post.image && post.image.dataUrl) {
+          mediaHtml +=
+            '<img src="' +
+            post.image.dataUrl +
+            '" alt="' +
+            escapeHtml(post.image.name || post.title) +
+            '" class="entry-image" />';
+        }
+        if (post.file && post.file.dataUrl) {
+          mediaHtml +=
+            '<a href="' +
+            post.file.dataUrl +
+            '" download="' +
+            escapeHtml(post.file.name || "attachment") +
+            '" class="file-link">FILE: ' +
+            escapeHtml(post.file.name || "Download Attachment") +
+            "</a>";
+        }
+
+        var creatorControlsHtml = "";
+        if (archiveState.isCreator) {
+          creatorControlsHtml =
+            '<button type="button" class="dossier-btn" onclick="copyPostHtml(\'' +
+            post.id +
+            '\')">COPY HTML</button>' +
+            '<button type="button" class="dossier-btn delete-btn" onclick="deleteCreatorPost(\'' +
+            post.id +
+            '\')">DELETE</button>';
+        }
+
+        var detailsHtml = post.details
+          ? formatMultiline(post.details)
+          : "No additional notes added for this entry.";
+
+        article.innerHTML =
+          '<div class="case-meta">' +
+          "<span>" +
+          escapeHtml(post.id) +
+          " // " +
+          escapeHtml(post.category.toUpperCase()) +
+          " // " +
+          escapeHtml(post.tier.toUpperCase()) +
+          "</span>" +
+          '<span class="tag-status ' +
+          escapeHtml(post.statusClass) +
+          '">' +
+          escapeHtml(post.statusLabel) +
+          "</span>" +
+          "</div>" +
+          '<h2 class="case-title">' +
+          escapeHtml(post.title) +
+          "</h2>" +
+          '<p class="case-summary">' +
+          formatMultiline(post.summary) +
+          "</p>" +
+          (mediaHtml ? '<div class="media-attachments">' + mediaHtml + "</div>" : "") +
+          '<div class="case-footer">' +
+          "<span>" +
+          escapeHtml(post.tag) +
+          "</span>" +
+          '<div class="case-actions">' +
+          '<button type="button" class="dossier-btn" onclick="toggleBriefing(this)">EXPAND NOTES &raquo;</button>' +
+          creatorControlsHtml +
+          "</div>" +
+          "</div>" +
+          '<div class="case-briefing">' +
+          "<strong>Archive Notes:</strong><br />" +
+          detailsHtml +
+          "</div>";
+
+        if (emptyBox) {
+          container.insertBefore(article, emptyBox);
+        } else {
+          container.appendChild(article);
+        }
+      }
+
+      updateCategoryCounts();
+      applyArchiveFilters();
+    }
+
+    function deleteCreatorPost(postId) {
+      if (!archiveState.isCreator) return;
+      var updated = [];
+      for (var i = 0; i < creatorPosts.length; i++) {
+        if (creatorPosts[i].id !== postId) {
+          updated.push(creatorPosts[i]);
+        }
+      }
+      creatorPosts = updated;
+      savePostsToStorage();
+      renderCreatorPosts();
+    }
+
+    function copyPostHtml(postId) {
+      var found = null;
+      for (var i = 0; i < creatorPosts.length; i++) {
+        if (creatorPosts[i].id === postId) {
+          found = creatorPosts[i];
+          break;
+        }
+      }
+      if (!found) return;
+
+      var snippet =
+        '<article class="case-entry" data-category="' +
+        escapeHtml(found.category) +
+        '" data-tier="' +
+        escapeHtml(found.tier) +
+        '">\n' +
+        '  <div class="case-meta">\n' +
+        "    <span>" +
+        escapeHtml(found.id) +
+        " // " +
+        escapeHtml(found.category.toUpperCase()) +
+        " // " +
+        escapeHtml(found.tier.toUpperCase()) +
+        "</span>\n" +
+        '    <span class="tag-status ' +
+        escapeHtml(found.statusClass) +
+        '">' +
+        escapeHtml(found.statusLabel) +
+        "</span>\n" +
+        "  </div>\n" +
+        '  <h2 class="case-title">' +
+        escapeHtml(found.title) +
+        "</h2>\n" +
+        '  <p class="case-summary">' +
+        formatMultiline(found.summary) +
+        "</p>\n" +
+        '  <div class="case-footer">\n' +
+        "    <span>" +
+        escapeHtml(found.tag) +
+        "</span>\n" +
+        '    <button type="button" class="dossier-btn" onclick="toggleBriefing(this)">EXPAND NOTES &raquo;</button>\n' +
+        "  </div>\n" +
+        '  <div class="case-briefing">\n' +
+        "    <strong>Archive Notes:</strong><br />\n" +
+        "    " +
+        (found.details ? formatMultiline(found.details) : "Additional notes.") +
+        "\n" +
+        "  </div>\n" +
+        "</article>";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(function () {
+          alert("Permanent post HTML copied! Paste it into index.html on GitHub to publish for everyone.");
+        }, function () {
+          prompt("Copy this post HTML:", snippet);
+        });
+      } else {
+        prompt("Copy this post HTML:", snippet);
+      }
+    }
 
     function updateCategoryCounts() {
       var entries = document.querySelectorAll(".case-entry");
@@ -369,15 +831,15 @@
         if (entries.length === 0) {
           emptyBox.style.display = "block";
           emptyBox.querySelector(".empty-title").textContent =
-            "[ ARCHIVE FEED EMPTY — READY FOR YOUR FIRST ENTRY ]";
+            "[ ARCHIVE FEED EMPTY — READY FOR YOUR FIRST POST ]";
           emptyBox.querySelector(".empty-text").textContent =
-            "No entries have been added yet. Duplicate a case-entry block inside index.html to publish your first theory, image, or file.";
+            "No entries have been posted yet. Unlock Creator Mode to publish your first theory, image, or file.";
         } else if (visibleCount === 0) {
           emptyBox.style.display = "block";
           emptyBox.querySelector(".empty-title").textContent =
             "[ NO MATCHING RECORDS IN THIS FILTER ]";
           emptyBox.querySelector(".empty-text").textContent =
-            "Nothing matched your current search or section filter. Click Reset View to show everything.";
+            "Nothing matched your current search or filter. Click Reset View to show all posts.";
         } else {
           emptyBox.style.display = "none";
         }
@@ -429,14 +891,9 @@
       btn.textContent = isOpen ? "HIDE NOTES «" : "EXPAND NOTES »";
     }
 
-    function toggleTemplateGuide() {
-      var guide = document.getElementById("templateGuide");
-      if (!guide) return;
-      guide.classList.toggle("open");
-    }
-
-    updateCategoryCounts();
-    applyArchiveFilters();
+    loadSavedPosts();
+    updateCreatorUI();
+    renderCreatorPosts();
   </script>
 </body>
 </html>
