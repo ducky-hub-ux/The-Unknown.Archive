@@ -11,7 +11,7 @@
     <!-- TOP SYSTEM BAR -->
     <div class="top-utility">
       <div><span class="status-dot"></span>ARCHIVE NODE: ONLINE // CLEARANCE: PUBLIC LEVEL 01</div>
-      <div>INDEX REV 2.1 // NO ADS // OPEN RESEARCH</div>
+      <div>INDEX REV 2.2 // NO ADS // OPEN RESEARCH</div>
     </div>
 
     <!-- METALLIC HEADER BANNER -->
@@ -61,7 +61,7 @@
     <!-- ARCHIVE TICKER -->
     <div class="notice-bar">
       <div><span class="notice-tag">[PROTOCOL]</span> Every dossier separates verified records from speculation and folklore.</div>
-      <div id="activeFilterLabel">SHOWING: ALL ARCHIVE RECORDS</div>
+      <div id="activeFilterLabel">SHOWING: ALL ARCHIVE RECORDS (5)</div>
     </div>
 
     <!-- 3-COLUMN PORTAL GRID -->
@@ -78,31 +78,31 @@
               <li>
                 <button type="button" class="cat-btn active-filter" data-category="all" onclick="selectCategory('all')">
                   <span>&raquo; All Records</span>
-                  <span class="count-badge" id="count-all">00</span>
+                  <span class="count-badge" id="count-all">05</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="cat-btn" data-category="Case File" onclick="selectCategory('Case File')">
                   <span>&raquo; Case Files</span>
-                  <span class="count-badge" id="count-Case File">00</span>
+                  <span class="count-badge" id="count-Case File">02</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="cat-btn" data-category="Hidden History" onclick="selectCategory('Hidden History')">
                   <span>&raquo; Hidden History</span>
-                  <span class="count-badge" id="count-Hidden History">00</span>
+                  <span class="count-badge" id="count-Hidden History">01</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="cat-btn" data-category="Theory" onclick="selectCategory('Theory')">
                   <span>&raquo; Theories</span>
-                  <span class="count-badge" id="count-Theory">00</span>
+                  <span class="count-badge" id="count-Theory">01</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="cat-btn" data-category="Internet Mystery" onclick="selectCategory('Internet Mystery')">
                   <span>&raquo; Net Mysteries</span>
-                  <span class="count-badge" id="count-Internet Mystery">00</span>
+                  <span class="count-badge" id="count-Internet Mystery">01</span>
                 </button>
               </li>
             </ul>
@@ -315,8 +315,8 @@
           </div>
           <div class="module-body">
             <div class="mini-log">
-              <span class="mini-date">LOG // REV 2.1</span>
-              Separated styles and scripts, fixed active navigation and iceberg highlights, and added search fallback.
+              <span class="mini-date">LOG // REV 2.2</span>
+              Combined interactive engine directly into index.html while keeping css/style.css modular for fast styling.
             </div>
             <div class="mini-log">
               <span class="mini-date">LOG // REV 2.0</span>
@@ -338,6 +338,224 @@
     </footer>
   </div>
 
-  <script src="js/script.js"></script>
+  <!-- BUILT-IN ARCHIVE ENGINE (WORKS IMMEDIATELY WITHOUT EXTERNAL JS PATH ISSUES) -->
+  <script>
+    var archiveState = {
+      category: "all",
+      tier: "all",
+      query: "",
+      activeNav: "all"
+    };
+
+    function updateCategoryCounts() {
+      var entries = document.querySelectorAll(".case-entry");
+      var counts = {
+        "all": entries.length,
+        "Case File": 0,
+        "Hidden History": 0,
+        "Theory": 0,
+        "Internet Mystery": 0
+      };
+
+      for (var i = 0; i < entries.length; i++) {
+        var cat = entries[i].getAttribute("data-category");
+        if (Object.prototype.hasOwnProperty.call(counts, cat)) {
+          counts[cat] += 1;
+        }
+      }
+
+      var keys = Object.keys(counts);
+      for (var j = 0; j < keys.length; j++) {
+        var key = keys[j];
+        var badge = document.getElementById("count-" + key);
+        if (badge) {
+          var numStr = String(counts[key]);
+          badge.textContent = numStr.length < 2 ? "0" + numStr : numStr;
+        }
+      }
+    }
+
+    function setActiveNavButton(navKey) {
+      archiveState.activeNav = navKey;
+      var navButtons = document.querySelectorAll(".nav-btn");
+      for (var i = 0; i < navButtons.length; i++) {
+        var isMatch = navButtons[i].getAttribute("data-nav") === navKey;
+        if (isMatch) {
+          navButtons[i].classList.add("active");
+        } else {
+          navButtons[i].classList.remove("active");
+        }
+      }
+    }
+
+    function selectNav(target, clickedBtn) {
+      if (target === "all") {
+        resetAllFilters();
+        setActiveNavButton("all");
+        return;
+      }
+
+      if (target === "iceberg") {
+        setActiveNavButton("iceberg");
+        var icebergPanel = document.getElementById("iceberg-panel");
+        if (icebergPanel && icebergPanel.scrollIntoView) {
+          icebergPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      archiveState.category = target;
+      setActiveNavButton(target);
+      syncCategoryButtons();
+      applyArchiveFilters();
+
+      var caseSection = document.getElementById("case-files");
+      if (caseSection && clickedBtn && caseSection.scrollIntoView) {
+        caseSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function selectCategory(category) {
+      archiveState.category = category;
+      setActiveNavButton(category === "all" ? "all" : category);
+      syncCategoryButtons();
+      applyArchiveFilters();
+    }
+
+    function selectIcebergTier(tier) {
+      if (archiveState.tier === tier && tier !== "all") {
+        archiveState.tier = "all";
+      } else {
+        archiveState.tier = tier;
+      }
+      syncIcebergButtons();
+      applyArchiveFilters();
+    }
+
+    function handleSearchInput() {
+      var inputEl = document.getElementById("archiveSearch");
+      archiveState.query = inputEl ? inputEl.value.trim().toLowerCase() : "";
+      applyArchiveFilters();
+    }
+
+    function resetAllFilters() {
+      archiveState.category = "all";
+      archiveState.tier = "all";
+      archiveState.query = "";
+      archiveState.activeNav = "all";
+
+      var inputEl = document.getElementById("archiveSearch");
+      if (inputEl) {
+        inputEl.value = "";
+      }
+
+      setActiveNavButton("all");
+      syncCategoryButtons();
+      syncIcebergButtons();
+      applyArchiveFilters();
+    }
+
+    function syncCategoryButtons() {
+      var catButtons = document.querySelectorAll(".cat-btn");
+      for (var i = 0; i < catButtons.length; i++) {
+        var isMatch = catButtons[i].getAttribute("data-category") === archiveState.category;
+        if (isMatch) {
+          catButtons[i].classList.add("active-filter");
+        } else {
+          catButtons[i].classList.remove("active-filter");
+        }
+      }
+    }
+
+    function syncIcebergButtons() {
+      var tierButtons = document.querySelectorAll(".iceberg-tier");
+      for (var i = 0; i < tierButtons.length; i++) {
+        var isMatch =
+          archiveState.tier !== "all" &&
+          tierButtons[i].getAttribute("data-tier") === archiveState.tier;
+        if (isMatch) {
+          tierButtons[i].classList.add("active-tier");
+        } else {
+          tierButtons[i].classList.remove("active-tier");
+        }
+      }
+    }
+
+    function applyArchiveFilters() {
+      var entries = document.querySelectorAll(".case-entry");
+      var noResultsBox = document.getElementById("noResultsBox");
+      var visibleCount = 0;
+
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        var entryCategory = (entry.getAttribute("data-category") || "").toLowerCase();
+        var entryTier = (entry.getAttribute("data-tier") || "").toLowerCase();
+        var entryText = (entry.textContent || entry.innerText || "").toLowerCase();
+
+        var matchesCategory =
+          archiveState.category === "all" ||
+          entryCategory === archiveState.category.toLowerCase();
+
+        var matchesTier =
+          archiveState.tier === "all" ||
+          entryTier === archiveState.tier.toLowerCase();
+
+        var matchesQuery =
+          archiveState.query === "" || entryText.indexOf(archiveState.query) !== -1;
+
+        var showCard = matchesCategory && matchesTier && matchesQuery;
+        entry.style.display = showCard ? "block" : "none";
+
+        if (showCard) {
+          visibleCount += 1;
+        }
+      }
+
+      if (noResultsBox) {
+        noResultsBox.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      updateStatusBar(visibleCount);
+    }
+
+    function updateStatusBar(visibleCount) {
+      var labelEl = document.getElementById("activeFilterLabel");
+      if (!labelEl) return;
+
+      var parts = [];
+      if (archiveState.category !== "all") {
+        parts.push("SECTION: " + archiveState.category.toUpperCase());
+      }
+      if (archiveState.tier !== "all") {
+        parts.push("ICEBERG: " + archiveState.tier.toUpperCase());
+      }
+      if (archiveState.query !== "") {
+        parts.push('SEARCH: "' + archiveState.query.toUpperCase() + '"');
+      }
+
+      if (parts.length === 0) {
+        labelEl.textContent = "SHOWING: ALL ARCHIVE RECORDS (" + visibleCount + ")";
+      } else {
+        labelEl.textContent = parts.join(" // ") + " (" + visibleCount + " FOUND)";
+      }
+    }
+
+    function toggleBriefing(btn) {
+      var card = btn.parentNode;
+      while (card && (!card.classList || !card.classList.contains("case-entry"))) {
+        card = card.parentNode;
+      }
+      if (!card) return;
+
+      var drawer = card.querySelector(".case-briefing");
+      if (!drawer) return;
+
+      var isOpen = drawer.classList.toggle("open");
+      btn.textContent = isOpen ? "CLOSE BRIEFING «" : "OPEN BRIEFING »";
+    }
+
+    updateCategoryCounts();
+    applyArchiveFilters();
+  </script>
 </body>
 </html>
